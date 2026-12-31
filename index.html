@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SlotRig · DMX512</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="shell bar">
+        <div class="brand">
+          <span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>SlotRig
+        </div>
+        <span class="tag">DMX512</span><button id="language" lang="zh-Hans">简体中文</button>
+      </div>
+    </header>
+    <main class="shell">
+      <div class="lead">
+        <div>
+          <h1 data-t="Patch desk|配址工作台"></h1>
+          <p
+            data-t="Keep the running order. Minimise repatch effort, then address shift.|按指定顺序排灯具，先减少改址工作量，再缩短地址偏移。"
+          ></p>
+        </div>
+        <div class="tools">
+          <select id="sample" aria-label="Example"></select>
+          <button id="edit" data-t="Edit rig|编辑灯具"></button
+          ><button class="primary" id="csv" data-t="Move sheet ↓|改址表 ↓"></button>
+        </div>
+      </div>
+      <div id="stats" role="status"></div>
+      <div id="issue" role="alert" hidden></div>
+      <div class="workspace">
+        <section class="patch" aria-labelledby="mapTitle">
+          <div class="map">
+            <div class="row">
+              <h2 id="mapTitle" data-t="Channel map|通道图"></h2>
+              <select id="universe" aria-label="Universe"></select>
+            </div>
+            <div class="legend">
+              <span class="keep" data-t="Keep|保留"></span
+              ><span class="move" data-t="Move|改址"></span
+              ><span class="add" data-t="Add|新增"></span
+              ><span class="reserved" data-t="Reserved|预留"></span
+              ><span class="empty" data-t="Free|空闲"></span>
+            </div>
+            <div id="grid" aria-hidden="true"></div>
+            <div class="mapnote" id="mapnote"></div>
+          </div>
+          <div id="inspect">
+            <div class="row">
+              <h2 id="focus"></h2>
+              <strong id="change"></strong>
+            </div>
+            <p id="detail"></p>
+            <div id="choices">
+              <label for="pick" data-t="Optimal start|最优起址"></label
+              ><select id="pick"></select>
+              <button id="pin" data-t="Pin start|指定起址"></button>
+              <button id="clear" data-t="Clear pin|取消指定"></button>
+            </div>
+            <output id="note"></output>
+          </div>
+        </section>
+        <section class="list" aria-labelledby="sheetTitle">
+          <div class="row">
+            <h2 id="sheetTitle" data-t="Fixture order|灯具顺序"></h2>
+            <span id="size"></span>
+          </div>
+          <div class="cols titles">
+            <span data-t="Fixture|灯具"></span><span data-t="Old|原址"></span
+            ><span data-t="Plan|新址"></span><span data-t="Action|操作"></span>
+          </div>
+          <div id="rows"></div>
+        </section>
+      </div>
+      <div class="foot">
+        <div>
+          <p
+            data-t="One universe holds 512 channels. Addresses use universe.channel. White outlines show the selection. A dot marks a lock.|每个域有 512 个通道，地址写作 域.通道。白框标记选中灯具，圆点标记锁定。"
+          ></p>
+          <p
+            data-t="Planning only. Check actual modes and cabling before changing a rig. Reload resets edits.|仅供规划。改址前核实灯具模式和接线。刷新会清空编辑内容。"
+          ></p>
+        </div>
+        <div class="tools">
+          <button id="job" data-t="Rig JSON ↓|输入 JSON ↓"></button
+          ><button id="save" data-t="Result JSON ↓|结果 JSON ↓"></button
+          ><a href="./LICENSE" data-t="License|许可"></a>
+        </div>
+      </div>
+    </main>
+    <dialog id="editor" aria-labelledby="editTitle">
+      <h2 id="editTitle" data-t="Edit in fixture order|按灯具顺序编辑"></h2>
+      <p
+        id="schema"
+        data-t="Line 1 gives the universe count (1–4). Line 2 lists reserved spans like 1-8 19-20 or a dash. Use flat addresses, so 513 is universe 2, channel 1.|首行写域数量（1–4），第二行写预留段，如 1-8 19-20，无预留写短横线。地址连续编号，513 表示第 2 域第 1 通道。"
+      ></p>
+      <p
+        data-t="Use a unique ID starting with a letter (up to 24 ASCII letters, digits, underscores or hyphens). Each row gives ID, width (1–512), old start (0 for new), move weight (1–999), lock (1 to fix), target universe (0 for any). You can also paste a rig JSON file here.|编号唯一，以英文字母开头，限 24 位英文字母、数字、下划线或短横线。每行填写编号、宽度（1–512）、原址（新增写 0）、改址权重（1–999）、锁定（1 固定）、目标域（0 不限）。也可粘贴输入 JSON。"
+      ></p>
+      <label
+        for="text"
+        id="textLabel"
+        data-t="ID · width · old · weight · lock · zone|编号 · 宽度 · 原址 · 权重 · 锁定 · 域"
+      ></label>
+      <textarea id="text" rows="14" wrap="off" spellcheck="false" autocapitalize="off"></textarea>
+      <p id="error" role="alert"></p>
+      <div class="tools">
+        <button id="cancel" data-t="Cancel|取消"></button
+        ><button class="primary" id="use" data-t="Plan patch|计算方案"></button>
+      </div>
+    </dialog>
+    <script type="module" src="./app.mjs"></script>
+  </body>
+</html>
