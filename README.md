@@ -1,5 +1,7 @@
 # SlotRig
 
+[Try SlotRig / 在线体验](https://loaff123.github.io/slotrig/)
+
 Add a wash light between two fixtures and either neighbour could move. In the **Club wash** example there are 26 equally good patches. Only Beam-1 has to move in every one. SlotRig finds the cheapest ordered patch, shows every optimal starting address for each fixture and writes a CSV change sheet.
 
 ## Try it
